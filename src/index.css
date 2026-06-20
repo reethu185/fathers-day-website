@@ -1,0 +1,33 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0c0a07;
+  color: #f4ead9;
+  min-height: 100vh;
+}
+
+/* slim gold-toned scrollbar to match the site's palette */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c0a07;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8a5a2b;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c9a565;
+}

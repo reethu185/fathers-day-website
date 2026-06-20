@@ -1,0 +1,619 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap');
+
+/* ====================================================
+   TOKENS
+==================================================== */
+:root {
+  --bg: #0c0a07;
+  --bg-deep: #060504;
+  --ivory: #f4ead9;
+  --ivory-dim: #cfc2a6;
+  --gold: #c9a565;
+  --gold-soft: #e6cf9c;
+  --ember: #8a5a2b;
+  --serif: 'Cormorant Garamond', serif;
+  --display: 'Playfair Display', serif;
+  --script: 'Dancing Script', cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--serif);
+}
+
+::selection {
+  background: var(--gold);
+  color: #1a1206;
+}
+
+.app {
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ====================================================
+   AMBIENCE — film grain + drifting embers
+==================================================== */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+  background-size: 3px 3px;
+  mix-blend-mode: overlay;
+}
+
+.embers {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ember {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-soft), transparent 70%);
+  opacity: 0.55;
+  animation-name: emberRise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-55vh) translateX(12px);
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-105vh) translateX(-8px);
+    opacity: 0;
+  }
+}
+
+/* ====================================================
+   SCROLL PROGRESS — a single taut, glowing string
+==================================================== */
+.progress-thread {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ember), var(--gold-soft));
+  box-shadow: 0 0 12px rgba(230, 207, 156, 0.6);
+  transform-origin: 0% 50%;
+  z-index: 60;
+}
+
+/* ====================================================
+   MUSIC TOGGLE
+==================================================== */
+.music-toggle {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(230, 207, 156, 0.35);
+  background: rgba(20, 16, 10, 0.6);
+  backdrop-filter: blur(6px);
+  color: var(--gold-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 55;
+  transition: 0.4s;
+}
+
+.music-toggle:hover {
+  border-color: var(--gold-soft);
+  transform: scale(1.06);
+}
+
+.music-toggle:focus-visible,
+.gate-button:focus-visible,
+.note-button:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+/* ====================================================
+   GATE — entrance before the letter begins
+==================================================== */
+.gate {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--bg-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gate-inner {
+  text-align: center;
+  padding: 0 24px;
+}
+
+.gate-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  color: var(--ivory-dim);
+  margin-bottom: 18px;
+}
+
+.gate-title {
+  font-family: var(--script);
+  font-size: clamp(2.6rem, 7vw, 4.2rem);
+  color: var(--gold-soft);
+  margin-bottom: 36px;
+}
+
+.gate-button {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  padding: 14px 42px;
+  border-radius: 50px;
+  border: 1px solid var(--gold-soft);
+  background: transparent;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.gate-button:hover {
+  background: var(--gold-soft);
+  color: #1a1206;
+}
+
+.gate-note {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: var(--ivory-dim);
+  font-style: italic;
+}
+
+/* ====================================================
+   HERO
+==================================================== */
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 90px 20px 40px;
+}
+
+.intro-type {
+  font-family: var(--script);
+  font-size: 1.6rem;
+  color: var(--gold-soft);
+  margin-bottom: 30px;
+  min-height: 2.2rem;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.polaroid {
+  background: var(--ivory);
+  padding: 14px 14px 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  position: relative;
+}
+
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 70px;
+  height: 22px;
+  background: rgba(230, 207, 156, 0.55);
+  transform: translateX(-50%) rotate(-2deg);
+}
+
+.polaroid-img {
+  display: block;
+  width: 100%;
+  filter: grayscale(35%) sepia(12%) contrast(1.04);
+  transition: filter 0.6s ease, transform 0.6s ease;
+}
+
+.polaroid:hover .polaroid-img {
+  filter: grayscale(0%) sepia(4%) contrast(1.02);
+}
+
+.hero-frame {
+  width: 78vw;
+  max-width: 300px;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  margin-top: 36px;
+  color: var(--ivory);
+}
+
+.hero-subtitle {
+  margin-top: 16px;
+  max-width: 480px;
+  font-size: 1.15rem;
+  font-style: italic;
+  color: var(--ivory-dim);
+}
+
+.scroll-cue {
+  margin-top: 60px;
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold-soft), transparent);
+  position: relative;
+}
+
+.scroll-cue span {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  animation: cueDrop 2.4s ease-in-out infinite;
+}
+
+@keyframes cueDrop {
+  0% { top: 0; opacity: 1; }
+  100% { top: 50px; opacity: 0; }
+}
+
+/* ====================================================
+   CHAPTERS
+==================================================== */
+.chapters {
+  position: relative;
+  z-index: 1;
+}
+
+.chapter {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  padding: 80px 8%;
+  flex-wrap: wrap;
+}
+
+.chapter-reverse {
+  flex-direction: row-reverse;
+}
+
+.chapter-photo-wrap {
+  width: 100%;
+  max-width: 320px;
+}
+
+.chapter-text {
+  max-width: 420px;
+  text-align: left;
+}
+
+.chapter-eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  color: var(--gold);
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(201, 165, 101, 0.4);
+  padding-bottom: 6px;
+}
+
+.chapter-title {
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+  margin-bottom: 18px;
+  color: var(--ivory);
+}
+
+.chapter-quote {
+  font-size: 1.25rem;
+  line-height: 1.75;
+  color: var(--ivory-dim);
+  font-style: italic;
+}
+
+/* ====================================================
+   LETTER
+==================================================== */
+.letter-section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 24px;
+}
+
+.letter-card {
+  max-width: 620px;
+}
+
+.letter-salutation {
+  font-family: var(--script);
+  font-size: 2.6rem;
+  color: var(--gold-soft);
+  margin-bottom: 28px;
+}
+
+.letter-card p {
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: var(--ivory-dim);
+  margin-bottom: 26px;
+}
+
+.drop-cap {
+  font-family: var(--display);
+  font-size: 3.2rem;
+  line-height: 1;
+  float: left;
+  margin: 0 10px -8px 0;
+  color: var(--gold-soft);
+}
+
+.letter-closing {
+  font-style: italic;
+  color: var(--ivory) !important;
+}
+
+.letter-signature {
+  margin-top: 10px;
+  color: var(--ivory) !important;
+}
+
+.letter-signature span {
+  font-family: var(--script);
+  font-size: 2rem;
+  color: var(--gold-soft);
+}
+
+/* ====================================================
+   VIRTUES
+==================================================== */
+.virtues-section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px 24px;
+}
+
+.section-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.virtues-title {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  margin-bottom: 60px;
+  max-width: 600px;
+}
+
+.virtues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 22px;
+  max-width: 900px;
+  width: 100%;
+}
+
+.virtue-card {
+  border: 1px solid rgba(230, 207, 156, 0.2);
+  border-radius: 6px;
+  padding: 30px 22px;
+  text-align: left;
+  transition: 0.4s;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.virtue-card:hover {
+  border-color: var(--gold-soft);
+  transform: translateY(-4px);
+}
+
+.virtue-mark {
+  font-family: var(--display);
+  color: var(--gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+}
+
+.virtue-card h3 {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  margin: 14px 0 10px;
+  color: var(--ivory);
+}
+
+.virtue-card p {
+  font-size: 1.05rem;
+  color: var(--ivory-dim);
+  line-height: 1.6;
+}
+
+/* ====================================================
+   HIDDEN NOTE
+==================================================== */
+.note-section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.note-lead {
+  font-style: italic;
+  color: var(--ivory-dim);
+  font-size: 1.2rem;
+  margin-bottom: 34px;
+}
+
+.note-button {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  padding: 16px 38px;
+  border-radius: 50px;
+  border: 1px solid var(--gold-soft);
+  background: var(--gold-soft);
+  color: #1a1206;
+  cursor: pointer;
+  transition: 0.35s;
+}
+
+.note-button:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 24px rgba(230, 207, 156, 0.35);
+}
+
+.note-card {
+  margin-top: 44px;
+  max-width: 520px;
+  border-top: 1px solid rgba(230, 207, 156, 0.3);
+  padding-top: 30px;
+}
+
+.note-card p {
+  font-size: 1.2rem;
+  line-height: 1.85;
+  color: var(--ivory-dim);
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.note-final {
+  font-family: var(--script);
+  font-size: 1.8rem;
+  color: var(--gold-soft) !important;
+  font-style: normal !important;
+}
+
+/* ====================================================
+   ENDING
+==================================================== */
+.ending {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+}
+
+.ending-rule {
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, transparent, var(--gold-soft));
+  margin-bottom: 30px;
+}
+
+.ending-title {
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 26px;
+}
+
+.ending-lines {
+  font-size: 1.25rem;
+  line-height: 2;
+  color: var(--ivory-dim);
+  font-style: italic;
+}
+
+.ending-signature {
+  margin-top: 40px;
+  font-family: var(--script);
+  font-size: 1.8rem;
+  color: var(--gold-soft);
+}
+
+/* ====================================================
+   RESPONSIVE
+==================================================== */
+@media (max-width: 760px) {
+  .chapter {
+    flex-direction: column !important;
+    text-align: center;
+    gap: 36px;
+    padding: 70px 8%;
+  }
+  .chapter-text {
+    text-align: center;
+  }
+}
+
+/* ====================================================
+   ACCESSIBILITY — respect reduced motion
+==================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .ember,
+  .cursor,
+  .scroll-cue span {
+    animation: none !important;
+  }
+}
